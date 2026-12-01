@@ -29,21 +29,23 @@ covers the name, the logo files in [`docs/assets/brand/`](assets/brand/), colors
 
 ## Logo files
 
-The mark is a rounded evergreen tile with two stacked gold ingot bars that form an H. The wordmark is custom
-geometric lettering drawn as vector paths, not a font: don't retype "Holdr" in a typeface to imitate it.
+The mark is the **Holdr Vault**: chamfered squircle vault cheeks framing a 45° ascending emerald beam, drawn as flat
+vector geometry with no gradients or filters. The wordmark is "Holdr" set in **Geist 650** (SIL Open Font License 1.1)
+and converted to vector paths, not live text: don't retype "Holdr" in another typeface to imitate it.
 
 "-light" files are for light backgrounds (dark lettering); "-dark" files are for dark backgrounds.
 
 | File | What it is | Use it for |
 |---|---|---|
-| `lockup-light.svg`, `lockup-dark.svg` | Mark and wordmark side by side | The default logo: headers, docs sites, slides |
-| `mark.svg` | Full-color tile mark, 64 × 64 | Avatars, docs, app UI, anywhere 24 px or larger |
-| `favicon.svg` | Simplified mark drawn on a 32-unit pixel grid, two-tone bars, no seam | Browser tabs and anything under 24 px |
-| `mark-mono.svg` | One color (`currentColor`), bars knocked out of the tile | Single-color use: print, embossing, inline icons. As an `<img>` it renders black; inline it or set `color` to recolor it |
-| `wordmark-light.svg`, `wordmark-dark.svg` | The word alone | Only where the mark already appears nearby |
-| `app-icon.svg` | The mark as a full-bleed square (no rounded corners) | Platforms that apply their own mask: iOS home screen, Android maskable icons |
-| `banner-light.svg`, `banner-dark.svg` | 1280 × 320 card: lockup and tagline | The README hero, swapped by color scheme |
-| `social-preview.svg` | 1280 × 640 card: lockup, tagline, subline, four feature chips, a demo chart and a read-only MCP reply | Source of `social-preview.png` |
+| `lockup-light.svg`, `lockup-dark.svg` | Holdr Vault emblem and Geist 650 wordmark side by side | The default logo: headers, app UI (`HoldrLogotype`), docs sites, slides |
+| `mark.svg` | Holdr Vault rounded tile mark, 64 × 64 | Avatars, docs, anywhere 24 px or larger |
+| `favicon.svg` | Holdr Vault rounded tile drawn on a 32-unit grid, zero gradients | Browser tabs and anything under 24 px |
+| `mark-mono.svg` | One color (`currentColor`), standalone Holdr Vault cheeks and beam | Single-color use: print, embossing, inline icons. As an `<img>` it renders black; inline it or set `color` to recolor it |
+| `wordmark-light.svg`, `wordmark-dark.svg` | The Geist 650 wordmark alone | Only where the mark already appears nearby |
+| `app-icon.svg` | The Holdr Vault mark on a full-bleed `#0B1220` square (no rounded corners) | Platforms that apply their own mask: iOS home screen, Android maskable icons |
+| `banner-light.svg`, `banner-dark.svg` | 1280 × 320 card: Holdr Vault tile, Geist 650 wordmark and tagline | The README hero, swapped by color scheme |
+| `live-chart-light.svg`, `live-chart-dark.svg` | 1200 × 420 animated SVG: synthetic demo portfolio chart with pulsing live beacon | The README live chart preview, swapped by color scheme (honors `prefers-reduced-motion`) |
+| `social-preview.svg` | 1280 × 640 card: Holdr Vault lockup, tagline, subline, four feature chips, a demo chart and a read-only MCP reply | Source of `social-preview.png` |
 | `social-preview.png` | 1280 × 640, opaque, under 1 MB | GitHub social preview and link unfurls |
 | `favicon-32.png` | Rendered from `favicon.svg` | PNG fallback for browsers without SVG favicons |
 | `favicon-192.png` | Rendered from `mark.svg` | Web app manifest and Android home screen |
@@ -62,38 +64,41 @@ prefixed per file so several can be inlined on one page.
 
 ## Color
 
-Light-theme colors are for white or Paper backgrounds; dark-theme colors are for GitHub dark (`#0D1117`) or Ink.
-Contrast ratios are WCAG 2.x, against `#FFFFFF` (light) and `#0D1117` (dark).
+Light-theme colors (Archival Linen) are for white or `#F6F5F1` backgrounds; dark-theme colors (Obsidian) are for pitch
+black (`#000000`) or GitHub dark (`#0D1117`). Contrast ratios are WCAG 2.x, against `#FFFFFF` (light) and `#000000`
+(dark).
 
 | Role | Light theme | Dark theme | Use |
 |---|---|---|---|
-| Evergreen | `#0F766E`, 5.47:1 | `#34D399`, 9.84:1 | Brand color, links, "Agents read.", positive change. White text on `#0F766E` is 5.47:1 |
-| Bullion | `#A16207`, 4.92:1 | `#FACC15`, 12.36:1 | Gold accents, gold and silver, highlights. Ink text on `#FACC15` is 12.23:1 |
-| Ink | `#0B1220`, 18.72:1 | (canvas) | Primary text on light; the canvas of dark artwork |
-| Paper | (canvas) | `#F8FAFC`, 18.09:1 | The canvas of light artwork; primary text on dark |
-| Secondary | `#475569`, 7.58:1 | `#CBD5E1`, 12.75:1 | Secondary text, "Humans click." in the banners |
-| Loss | `#B91C1C`, 6.47:1 | `#F87171`, 6.84:1 | Losses and errors only, never decoration |
+| Vault beam (`--logo-beam`) | `#0F766E`, 5.47:1 | `#34D399`, 11.44:1 | The Holdr Vault mark's ascending 45° beam and "Agents read." |
+| Gain / Live | `#047857`, 5.48:1 (`#00A805` chart) | `#00C805`, 9.21:1 (`#00E013` live dot) | Market gains, portfolio chart lines, and live pulse indicators |
+| Bullion | `#A16207`, 4.92:1 | `#F5CE62`, 13.73:1 | Gold and silver accents, focus rings, read-only badges |
+| Canvas | `#F6F5F1` / `#FFFFFF` | `#000000` / `#0B0B0D` | Archival Linen light canvas; pitch-black OLED and obsidian dark cards |
+| Primary text | `#14171A`, 17.87:1 | `#FFFFFF`, 21.00:1 | Headings, KPI figures, vault cheeks, neutral interactive chrome |
+| Secondary text | `#525B65`, 6.95:1 | `#9A9EA6`, 7.82:1 | Secondary text, labels, "Humans click." in the banners |
+| Loss | `#B91C1C`, 6.47:1 | `#FF5000`, 5.95:1 | Losses and errors only, never decoration |
 
-Every pair above passes WCAG AA for body text. Don't swap themes: `#FACC15` on white is 1.53:1 and `#34D399` on
+Every text pair above passes WCAG AA for body text. Don't swap themes: `#F5CE62` on white is 1.49:1 and `#34D399` on
 white is 1.92:1.
 
-The logo's own colors are fixed and are not for text: tile gradient `#14857A` to `#0A5B54` with a faint white rim
-and top highlight, bars `#FCD535` to `#F2BC0C` with a `#FEF3C7` top edge and a `#B7791F` base, favicon bars `#FDE047`
-and `#EAB308`. The tile's edge keeps 3:1 or more against both GitHub backgrounds (3.27:1 against white, 3.04:1
-against `#0D1117`, which is what the rim is for), and the bars keep 3:1 or more against the tile, the WCAG minimum
-for graphics.
+The tile mark's own colors are flat and fixed: `#0B1220` Ink tile with a crisp white rim (`rgba(255, 255, 255, 0.14)`)
+so the silhouette reads cleanly against dark GitHub and OLED backgrounds, `#F8FAFC` vault cheeks, and `#34D399`
+ascending beam. In the unboxed lockup (`lockup-light.svg`, `lockup-dark.svg`, and `HoldrLogotype` in the web app), the
+vault cheeks and wordmark take `currentColor` (`#0B1220` light / `#F8FAFC` dark) while the beam takes `--logo-beam`
+(`#0F766E` light / `#34D399` dark), keeping interactive UI chrome neutral.
 
-The web app's interface has its own tuned tokens in the same teal family (`apps/web/src/modes.css`); this palette is
-for the logo, the README, docs and social images.
+The web app's interface uses these Obsidian dark and Archival Linen light tokens in `apps/web/src/styles.css` and
+`apps/web/src/modes.css`.
 
 ## Type
 
 - **Geist** for interface and marketing text, **Geist Mono** for numbers and code. Both are by the Geist Project
   Authors (Vercel) under the SIL Open Font License 1.1, and the web app already self-hosts them
   (`@fontsource-variable/geist`, `@fontsource-variable/geist-mono`).
-- The banners' tagline is Geist Regular converted to outlines, so it looks the same on every machine.
-- `social-preview.svg` keeps live `<text>` with a fallback font stack; `render.mjs` loads Geist from `node_modules`
-  when it makes the PNG.
+- The wordmark is **Geist 650** converted to vector paths, and the banners' tagline is **Geist Regular** converted to
+  outlines, so they look identical on every machine.
+- `social-preview.svg` and `live-chart-*.svg` keep live `<text>` with a fallback font stack; `render.mjs` loads Geist
+  from `node_modules` when it rasterizes `social-preview.png`.
 
 ## Do and don't
 
@@ -101,28 +106,30 @@ Do:
 
 - Use the files as they are and scale them proportionally.
 - Pick the variant for the background: "-light" on light, "-dark" on dark, or swap them with `<picture>` (below).
-- Use `mark-mono.svg` when there's only one color, or when the background is close to the tile's teal.
+- Use `mark-mono.svg` when there's only one color, or when the background is close to the beam's emerald.
 
 Don't:
 
-- Recolor the tile or the bars, add outlines, glows or extra shadows, rotate, skew or stretch anything.
-- Rebuild the wordmark in a font, change its spacing, or set it in a color other than Ink or Paper (or one color for
-  mono use).
-- Put the full-color mark on a busy photo or a mid-teal background, crop its corners, or put it in another frame.
+- Recolor the vault cheeks or the ascending beam, add gradients, glows or extra shadows, rotate, skew or stretch
+  anything.
+- Rebuild the wordmark in another font, change its spacing, or set it in a color other than Ink/Primary or Paper/White
+  (or one color for mono use).
+- Put the full-color tile mark on a busy photo, crop its corners, or put it in another frame.
 - Use a dark-theme color on a light background (or the reverse); see the ratios above.
 - Use the logo to suggest that a fork, a service or another product is Holdr or is endorsed by it. Forks should have
   their own name and icon.
 
 ## Alt text
 
-Keep alt text between 40 and 150 characters and lead with what it is ("Logo of…", "Screenshot of…").
+Keep alt text between 40 and 150 characters and lead with what it is ("Logo of…", "Screenshot of…", "Live blinking…").
 
 | Asset | Alt text |
 |---|---|
-| Banner (both themes) | Logo of Holdr: a teal tile with two stacked gold bars forming an H, with the tagline “Humans click. Agents read.” |
-| Lockup | Logo of Holdr: a teal tile with two stacked gold bars forming an H, followed by the word Holdr. |
-| Mark, favicon, app icon | Logo of Holdr: a rounded teal tile with two stacked gold ingot bars that form the letter H. |
-| Wordmark | Logo of Holdr: the word Holdr in rounded, geometric lettering. |
+| Banner (both themes) | Logo of Holdr: a dark vault tile with chamfered cheeks and an ascending emerald beam, with the tagline “Humans click. Agents read.” |
+| Live chart (both themes) | Live blinking demo portfolio chart for Holdr showing synthetic household value $842,310.42 (+12.39% over 1Y) with a pulsing live indicator. |
+| Lockup | Logo of Holdr: chamfered vault cheeks framing an ascending emerald beam, followed by the word Holdr. |
+| Mark, favicon, app icon | Logo of Holdr: a dark rounded tile with chamfered vault cheeks framing an ascending emerald beam. |
+| Wordmark | Logo of Holdr: the word Holdr in Geist 650 geometric lettering. |
 | Social preview | Logo of Holdr with the tagline “Humans click. Agents read.”, a demo net worth chart and a read-only MCP reply. |
 | Screenshot (example) | Screenshot of the Holdr portfolio page in dark mode with demo accounts, holdings, gains and a performance chart. |
 | Screenshot (example) | Screenshot of Holdr's card benefits page in dark mode, listing demo statement credits as reimbursed or unused. |
@@ -136,7 +143,20 @@ Keep alt text between 40 and 150 characters and lead with what it is ("Logo of�
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/banner-light.svg">
-    <img alt="Logo of Holdr: a teal tile with two stacked gold bars forming an H, with the tagline “Humans click. Agents read.”" src="docs/assets/brand/banner-light.svg">
+    <img alt="Logo of Holdr: a dark vault tile with chamfered cheeks and an ascending emerald beam, with the tagline “Humans click. Agents read.”" src="docs/assets/brand/banner-light.svg">
+  </picture>
+</p>
+```
+
+**README live blinking chart.** Declarative CSS `@keyframes` animate the live beacon and endpoint pulse rings inside
+GitHub's `<img>` renderer with zero JavaScript, pausing under `prefers-reduced-motion: reduce`:
+
+```html
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/live-chart-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/live-chart-light.svg">
+    <img alt="Live blinking demo portfolio chart for Holdr showing synthetic household value $842,310.42 (+12.39% over 1Y) with a pulsing live indicator." src="docs/assets/brand/live-chart-light.svg">
   </picture>
 </p>
 ```

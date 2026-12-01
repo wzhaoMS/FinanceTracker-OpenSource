@@ -2,7 +2,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/banner-light.svg">
-    <img alt="Logo of Holdr: a teal tile with two stacked gold bars forming an H, with the tagline “Humans click. Agents read.”" src="docs/assets/brand/banner-light.svg">
+    <img alt="Logo of Holdr: a dark vault tile with chamfered cheeks and an ascending emerald beam, with the tagline “Humans click. Agents read.”" src="docs/assets/brand/banner-light.svg">
   </picture>
 </p>
 
@@ -17,16 +17,25 @@
 </p>
 
 <p align="center">
-  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0F766E">
-  <img alt="Node.js 22" src="https://img.shields.io/badge/node.js-22-0F766E">
-  <img alt="Platforms: Windows and macOS" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0F766E">
-  <img alt="MCP server: read-only" src="https://img.shields.io/badge/MCP-read--only-A16207">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0B1220?labelColor=0F766E">
+  <img alt="Node.js 22" src="https://img.shields.io/badge/node.js-22-0B1220?labelColor=0F766E">
+  <img alt="Platforms: Windows and macOS" src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-0B1220?labelColor=0F766E">
+  <img alt="MCP server: read-only" src="https://img.shields.io/badge/MCP-read--only-0B1220?labelColor=A16207">
 </p>
 
 Holdr keeps a household's money in one place, on your own computer: investment and retirement accounts, physical gold
 and silver, everyday card spending and checking, and the credit-card benefits you pay annual fees for. You use it in
 your browser; your data stays in one SQLite file on your disk. AI agents can read the same data through a read-only MCP
 server on the same computer. This repository (FinanceTracker) is Holdr's source.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/live-chart-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/brand/live-chart-light.svg">
+    <img alt="Live blinking demo portfolio chart for Holdr showing synthetic household value $842,310.42 (+12.39% over 1Y) with a pulsing live indicator." src="docs/assets/brand/live-chart-light.svg">
+  </picture>
+</p>
+<p align="center"><sub>Live-pulsing preview of Holdr's portfolio chart with synthetic demo household data (adapts to your GitHub color scheme).</sub></p>
 
 ## Built for U.S. households
 

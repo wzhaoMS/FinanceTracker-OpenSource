@@ -24,12 +24,13 @@
 @media (max-width: 360px) {
   .header-brand { gap: 8px; }
   .header-logo { gap: 6px; }
+  .header-logo .brand-logotype { width: auto; height: 17px; }
   .header-logo .brand-mark { width: 20px; height: 20px; }
 }
 
 .mode-switch {
-  --mode-thumb: var(--brand-fill);
-  --mode-thumb-text: var(--on-fill);
+  --mode-thumb: var(--surface-raised);
+  --mode-thumb-text: var(--text);
   position: relative;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
@@ -49,7 +50,7 @@
   width: calc(50% - 3px);
   border-radius: 999px;
   background: var(--mode-thumb);
-  box-shadow: inset 0 0 0 1px var(--brand), 0 1px 2px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--line-strong) 55%, transparent), 0 1px 2px rgba(0, 0, 0, 0.25);
   transition: transform 260ms var(--ease-spring), background-color 260ms ease;
 }
 .mode-switch[data-active='everyday'] .mode-switch-thumb { transform: translateX(100%); }
@@ -162,84 +163,81 @@
 :root[data-mode='everyday'] {
   color-scheme: dark;
 
-  /* Cool neutral Ink surfaces (unified with Investing, zero brown/olive). */
-  --bg: #0b1220;                 /* page (Holdr Ink) */
-  --surface-header: #0e1626;     /* table and list headers */
-  --surface: #111a2c;            /* cards, panels, dialogs */
-  --surface-2: #172238;          /* tracks, insets, row hover */
-  --surface-raised: #1e2c46;     /* tooltips and popovers */
-  --surface-expanded: #12292d;   /* an expanded or selected row (= --brand-soft) */
-  --line: #212e46;               /* dividers and card borders */
-  --line-strong: #5a6b88;        /* control boundaries: 3.35:1 or more */
+  /* True Robinhood-Obsidian surfaces (#000000 void + zero-hue obsidian surfaces). */
+  --bg: #000000;
+  --surface-header: #080808;
+  --surface: #0b0b0b;
+  --surface-2: #121212;
+  --surface-raised: #1a1a1a;
+  --surface-expanded: #121412;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: #64646a;
 
-  --text: #f8fafc;               /* 13.7:1 or more (15.8:1 on cards) */
-  --text-muted: #cbd5e1;         /* 9.7:1 or more (11.1:1 on cards) */
-  --text-soft: #cbd5e1;          /* placeholders read as text here, so muted, not fainter */
+  --text: #ffffff;
+  --text-muted: #9b9ba0;
+  --text-soft: #8e8e93;
 
-  --brand: #34d399;              /* Holdr Evergreen Dark: 7.6:1 or more (8.7:1 on cards) */
-  --brand-strong: #6ee7b7;       /* hovered links: 11.4:1 or more */
-  --brand-soft: #12292d;         /* selected rows and chips */
-  --brand-fill: #0f766e;         /* Holdr Evergreen fill: --on-fill on it 5.47:1 */
-  --brand-fill-hover: #128279;   /* --on-fill on it 4.76:1 */
-  --on-fill: #ffffff;
+  --brand: #ffffff;
+  --brand-strong: #ffffff;
+  --brand-soft: rgba(255, 255, 255, 0.09);
+  --brand-fill: #ffffff;
+  --brand-fill-hover: #e8e8ec;
+  --on-fill: #000000;
   --accent: var(--brand);
-  --accent-graphic: #26b8a5;     /* indicators and marks only: 6.6:1 or more, silky teal */
+  --accent-graphic: #a0a4ad;
 
-  --gain: #34d399;               /* credits and good news: 7.6:1 or more */
-  --gain-soft: #112a27;
-  --gain-strong: #6ee7b7;
-  --loss: #f87171;               /* costs and errors: 5.3:1 or more */
-  --loss-soft: #2b1b24;
-  --loss-strong: #fca5a5;
-  --loss-fill: #b91c1c;          /* destructive filled controls: --on-fill on it 6.47:1 */
-  --warning: #eab354;            /* pending and checks: 8.1:1 or more, calm warm amber */
-  --warning-soft: #262119;
+  --gain: #00c805;
+  --gain-soft: rgba(0, 200, 5, 0.14);
+  --gain-strong: #00e013;
+  --loss: #ff5000;
+  --loss-soft: rgba(255, 80, 0, 0.14);
+  --loss-strong: #ff621a;
+  --loss-fill: #d92d20;
+  --warning: #f5b82e;
+  --warning-soft: rgba(245, 184, 46, 0.13);
 
-  --ticker-bg: #070c16;
-  --focus-ring: 2px solid var(--brand);
+  --ticker-bg: #000000;
+  --focus-ring: 2px solid #f5ce62;
   --focus-ring-offset: 2px;
 
-  --glass-tint: rgba(17, 26, 44, 0.62);
-  --glass-tint-strong: rgba(17, 26, 44, 0.80);
-  --glass-rim-cool: rgba(255, 255, 255, 0.14);
-  --glass-rim-warm: rgba(52, 211, 153, 0.08);
-  --glass-rim-shadow: rgba(0, 0, 0, 0.45);
+  --glass-tint: rgba(11, 11, 13, 0.94);
+  --glass-tint-strong: rgba(11, 11, 13, 0.98);
+  --glass-rim-cool: rgba(255, 255, 255, 0.10);
+  --glass-rim-warm: rgba(255, 255, 255, 0.05);
+  --glass-rim-shadow: rgba(0, 0, 0, 0.55);
   --glass-highlight: rgba(255, 255, 255, 0.08);
-  --glass-glare: rgba(255, 255, 255, 0.12);
+  --glass-glare: transparent;
 
-  --everyday-radius: 20px;
-  /* Depth on a dark page: a hairline of light along the top, a soft shadow below. */
-  --everyday-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.32), 0 8px 24px rgba(0, 0, 0, 0.24);
-  --everyday-shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.48);
-  --everyday-shadow-drawer: -16px 0 48px rgba(0, 0, 0, 0.48);
-  --everyday-scrim: rgba(5, 9, 18, 0.66);
-  /* The chosen option of a switch (a --brand-fill thumb or pill): its edge in --brand marks it. */
-  --everyday-selected-ring: inset 0 0 0 1px var(--brand);
+  --everyday-radius: 14px;
+  --everyday-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --everyday-shadow-popover: 0 20px 56px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --everyday-shadow-drawer: -20px 0 56px rgba(0, 0, 0, 0.82);
+  --everyday-scrim: rgba(0, 0, 0, 0.78);
+  --everyday-selected-ring: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
 
-  /* People in the 12-month chart & Benefits: sky blue, coral and bullion gold. */
-  --owner-alex: #38bdf8;
-  --owner-casey: #fb923c;
-  --owner-joint: #facc15;
+  /* People in the 12-month chart & Benefits (Alex, Casey, Joint). */
+  --owner-alex: #818cf8;
+  --owner-casey: #c084fc;
+  --owner-joint: #94a3b8;
 
-  /* One colour per category family (modes/category.ts), 3.6:1 or more on surface-2 (graphics);
-   * the category's name is always beside it. */
-  --cat-groceries: #34d399;
-  --cat-dining: #fb923c;
-  --cat-travel: #38bdf8;
-  --cat-shopping: #a78bfa;
-  --cat-gas: #fbbf24;
-  --cat-entertainment: #f472b6;
-  --cat-bills: #2dd4bf;
-  --cat-health: #4ade80;
-  --cat-home: #eab308;
-  --cat-fees: #94a3b8;
-  --cat-none: #7c8ba1;
-  --cat-c0: #818cf8;
-  --cat-c1: #facc15;
-  --cat-c2: #fb7185;
-  --cat-c3: #a3e635;
-  --cat-c4: #60a5fa;
-  --cat-c5: #c084fc;
+  /* Restrained categorical family hues (WCAG AA graphics on surface-2). */
+  --cat-groceries: #4eba8f;
+  --cat-dining: #df8a54;
+  --cat-travel: #5aa9d6;
+  --cat-shopping: #a698c9;
+  --cat-gas: #d9b04c;
+  --cat-entertainment: #d67e9c;
+  --cat-bills: #5bb5ad;
+  --cat-health: #6ec282;
+  --cat-home: #c9a64c;
+  --cat-fees: #8e98a6;
+  --cat-none: #798390;
+  --cat-c0: #7f9cc9;
+  --cat-c1: #d9b44a;
+  --cat-c2: #d9778b;
+  --cat-c3: #8ebc66;
+  --cat-c4: #6aa1cf;
+  --cat-c5: #b08ec7;
 }
 
 /* Forced colours: the chart's parts keep their own colours (see the end of this file) on the user's black or
@@ -278,6 +276,7 @@
     --brand-soft: #e3efec;
     --brand-fill: #135a4f;
     --brand-fill-hover: #0f4c43;
+    --on-fill: #ffffff;
     --accent-graphic: #238574;
 
     --gain: #25734f;
@@ -327,8 +326,8 @@
 }
 
 [data-mode='everyday'] .mode-switch {
-  --mode-thumb: var(--brand-fill);
-  --mode-thumb-text: var(--on-fill);
+  --mode-thumb: var(--surface-raised);
+  --mode-thumb-text: var(--text);
   background: var(--surface-2);
   border-color: transparent;
 }
@@ -428,7 +427,7 @@
 }
 [data-mode='everyday'] .spending-button.primary { background: var(--brand-fill); color: var(--on-fill); border-color: transparent; }
 [data-mode='everyday'] .spending-button.primary:hover:not(:disabled) { background: var(--brand-fill-hover); }
-[data-mode='everyday'] .spending-button.primary.danger { background: var(--loss-fill); color: var(--on-fill); }
+[data-mode='everyday'] .spending-button.primary.danger { background: var(--loss-fill); color: #ffffff; }
 [data-mode='everyday'] .spending-button.primary.danger:hover:not(:disabled) { background: var(--loss-fill); border-color: var(--loss); }
 [data-mode='everyday'] .spending-button:hover:not(:disabled),
 [data-mode='everyday'] .spending-icon-button:hover:not(:disabled) { border-color: var(--brand); }

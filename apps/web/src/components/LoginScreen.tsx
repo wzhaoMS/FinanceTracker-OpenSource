@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 
 import { useAuthStore } from '../stores/auth';
-import { HoldrMark } from './icons';
+import { HoldrLogotype } from './icons';
 
 const USER_CLI_COMMAND = 'npm run holdr-user -- add <username>';
 const SIGN_OUT_RETRY_MS = 10_000;
@@ -53,8 +53,9 @@ export function LoginScreen() {
     <main className="login-page">
       <form className="login-form" onSubmit={submit} aria-labelledby="login-title">
         <div className="login-brand">
-          <HoldrMark size={30} className="brand-mark" />
-          <h1 id="login-title">Holdr</h1>
+          <HoldrLogotype height={28} className="brand-logotype" />
+          {/* The logotype is the visible title; this heading names the form and keeps a Geist text node. */}
+          <h1 id="login-title" className="visually-hidden">Holdr</h1>
         </div>
         <p className="login-lede">Sign in to your household portfolio and spending.</p>
         {signingOut ? (

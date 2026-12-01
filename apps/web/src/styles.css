@@ -1,73 +1,78 @@
 :root {
   /* ======================================================================
-   * Holdr Unified Design Token System
+   * Holdr Robinhood-Obsidian Luminous Token System
    * ----------------------------------------------------------------------
-   * Cool neutral Ink backgrounds (#0B1220 canvas, layered navy-slate
-   * surfaces), Holdr Evergreen (#34D399 / #0F766E fill) as the single
-   * primary/brand accent across both modes, Holdr Bullion (#FACC15)
-   * reserved for precious metals and premium highlights, refined semantic
-   * tokens (gain, loss, warn, info), and a cohesive categorical data-viz
-   * palette for charts, categories, and household members (Alex/Casey/Joint).
+   * True pitch-black OLED canvas (#000000), smoked obsidian lacquer cards
+   * (#0B0B0D) with subtle translucent hairlines, crisp white typography &
+   * neutral interactive chrome, dedicated Holdr Vault emerald beam token
+   * (--logo-beam: #34D399 dark / #0F766E light), electric gain (#00C805 /
+   * #00E013) and flame-coral loss (#FF5000) reserved for market/P&L signals,
+   * brushed champagne gold (#F5CE62) for bullion & focus, and a cohesive
+   * household palette for Alex, Casey, and Joint.
    * ==================================================================== */
 
   /* Canonical color tokens */
-  --color-bg: #0b1220;
-  --color-bg-deep: #070c16;
-  --color-surface-header: #0e1626;
-  --color-surface-1: #111a2c;
-  --color-surface-2: #172238;
-  --color-surface-3: #1e2c46;
-  --color-surface-expanded: #12292d;
-  --color-border: #212e46;
-  --color-border-strong: #5a6b88;
+  --color-bg: #000000;
+  --color-bg-deep: #000000;
+  --color-surface-header: #08080a;
+  --color-surface-1: #0b0b0d;
+  --color-surface-2: #121215;
+  --color-surface-3: #1a1a1f;
+  --color-surface-expanded: #111613;
+  --color-border: rgba(255, 255, 255, 0.09);
+  --color-border-strong: #64646a;
 
-  --color-text: #f8fafc;
-  --color-text-muted: #cbd5e1;
-  --color-text-soft: #94a3b8;
+  --color-text: #ffffff;
+  --color-text-muted: #9a9ea6;
+  --color-text-soft: #8e8e93;
 
-  --color-accent: #34d399;
-  --color-accent-strong: #6ee7b7;
-  --color-accent-graphic: #26b8a5;
-  --color-accent-fill: #0f766e;
-  --color-accent-fill-hover: #128279;
-  --color-accent-contrast: #ffffff;
-  --color-accent-soft: rgba(52, 211, 153, 0.13);
-  --color-accent-tint: rgba(52, 211, 153, 0.05);
+  --color-accent: #ffffff;
+  --color-accent-strong: #ffffff;
+  --color-accent-graphic: #a0a4ad;
+  --color-accent-fill: #ffffff;
+  --color-accent-fill-hover: #e8e8ec;
+  --color-accent-contrast: #000000;
+  --color-accent-soft: rgba(255, 255, 255, 0.09);
+  --color-accent-tint: rgba(255, 255, 255, 0.04);
 
-  --color-gold: #facc15;
-  --color-gold-muted: #eab308;
-  --color-gold-soft: rgba(250, 204, 21, 0.12);
+  --color-gold: #f5ce62;
+  --color-gold-muted: #d4aa42;
+  --color-gold-soft: rgba(245, 206, 98, 0.13);
 
-  --color-gain: #34d399;
-  --color-gain-strong: #10b981;
-  --color-gain-soft: rgba(52, 211, 153, 0.13);
+  --color-gain: #00c805;
+  --color-gain-strong: #00e013;
+  --color-gain-soft: rgba(0, 200, 5, 0.14);
 
-  --color-loss: #f87171;
-  --color-loss-strong: #ef4444;
-  --color-loss-fill: #b91c1c;
-  --color-loss-soft: rgba(248, 113, 113, 0.13);
+  --color-loss: #ff5000;
+  --color-loss-strong: #ff621a;
+  --color-loss-fill: #d92d20;
+  --color-loss-soft: rgba(255, 80, 0, 0.14);
 
-  --color-warn: #eab354;
-  --color-warn-strong: #fb923c;
-  --color-warn-soft: rgba(234, 179, 84, 0.12);
+  --color-warn: #f5b82e;
+  --color-warn-strong: #f7a623;
+  --color-warn-soft: rgba(245, 184, 46, 0.13);
 
-  --color-info: #38bdf8;
-  --color-info-soft: rgba(56, 189, 248, 0.13);
+  --color-info: #4da8ff;
+  --color-info-soft: rgba(77, 168, 255, 0.13);
 
-  /* Categorical data-viz & household palette (WCAG AA on dark surfaces) */
-  --chart-1: #34d399;
-  --chart-2: #38bdf8;
-  --chart-3: #facc15;
-  --chart-4: #fb923c;
+  /* Specular top-edge catchlight for obsidian cards/popovers on pure black */
+  --specular-rim: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --specular-rim-strong: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+
+  /* Categorical data-viz & household palette (WCAG AA on pure black) */
+  --chart-1: #00c805;
+  --chart-2: #4da8ff;
+  --chart-3: #f5ce62;
+  --chart-4: #ff7a45;
   --chart-5: #818cf8;
   --chart-6: #2dd4bf;
   --chart-7: #f472b6;
-  --chart-8: #a78bfa;
-  --chart-reference: #7fa1c3;
+  --chart-8: #c084fc;
+  --chart-reference: #829ab5;
 
-  --owner-alex: #38bdf8;
-  --owner-casey: #fb923c;
-  --owner-joint: #facc15;
+  --owner-alex: #818cf8;
+  --owner-casey: #c084fc;
+  --owner-joint: #94a3b8;
 
   /* App surface & semantic aliases */
   --bg: var(--color-bg);
@@ -90,6 +95,7 @@
   --on-fill: var(--color-accent-contrast);
   --accent: var(--brand);
   --accent-graphic: var(--color-accent-graphic);
+  --logo-beam: #34d399;
 
   --ticker-bg: var(--color-bg-deep);
   --z-ticker: 1;
@@ -100,7 +106,7 @@
   --z-popover: 100;
   --z-modal: 1000;
 
-  --focus-ring: 2px solid color-mix(in srgb, var(--brand) 78%, white);
+  --focus-ring: 2px solid #f5ce62;
   --focus-ring-offset: 2px;
 
   --surface-header: var(--color-surface-header);
@@ -125,10 +131,10 @@
   /* Finance signal tiers */
   --gain: var(--color-gain);
   --gain-soft: var(--color-gain-soft);
-  --gain-strong: var(--color-gain);
+  --gain-strong: var(--color-gain-strong);
   --loss: var(--color-loss);
   --loss-soft: var(--color-loss-soft);
-  --loss-strong: var(--color-loss);
+  --loss-strong: var(--color-loss-strong);
   --loss-fill: var(--color-loss-fill);
   --warning: var(--color-warn);
   --warning-soft: var(--color-warn-soft);
@@ -148,42 +154,42 @@
   font-feature-settings: 'ss01', 'tnum';
 }
 
-/* Light theme token layer (ready for opt-in data-theme="light") */
+/* Archival Linen light theme token layer (opt-in data-theme="light") */
 :root[data-theme='light'] {
   color-scheme: light;
-  --color-bg: #f8fafc;
-  --color-bg-deep: #f1f5f9;
-  --color-surface-header: #f1f5f9;
+  --color-bg: #f6f5f1;
+  --color-bg-deep: #eceae3;
+  --color-surface-header: #f1efe9;
   --color-surface-1: #ffffff;
-  --color-surface-2: #f1f5f9;
-  --color-surface-3: #ffffff;
-  --color-surface-expanded: #e6f4f1;
-  --color-border: #e2e8f0;
-  --color-border-strong: #64748b;
+  --color-surface-2: #eceae3;
+  --color-surface-3: #e3e0d7;
+  --color-surface-expanded: #eaf2ee;
+  --color-border: #e2dfd7;
+  --color-border-strong: #757e89;
 
-  --color-text: #0b1220;
-  --color-text-muted: #475569;
-  --color-text-soft: #64748b;
+  --color-text: #14171a;
+  --color-text-muted: #525b65;
+  --color-text-soft: #626c77;
 
-  --color-accent: #0f766e;
-  --color-accent-strong: #115e59;
-  --color-accent-graphic: #0d9488;
-  --color-accent-fill: #0f766e;
-  --color-accent-fill-hover: #115e59;
+  --color-accent: #14171a;
+  --color-accent-strong: #000000;
+  --color-accent-graphic: #525b65;
+  --color-accent-fill: #14171a;
+  --color-accent-fill-hover: #2a2f36;
   --color-accent-contrast: #ffffff;
-  --color-accent-soft: rgba(15, 118, 110, 0.10);
-  --color-accent-tint: rgba(15, 118, 110, 0.04);
+  --color-accent-soft: rgba(20, 23, 26, 0.08);
+  --color-accent-tint: rgba(20, 23, 26, 0.04);
 
   --color-gold: #a16207;
   --color-gold-muted: #854d0e;
   --color-gold-soft: rgba(161, 98, 7, 0.10);
 
-  --color-gain: #0f766e;
-  --color-gain-strong: #047857;
-  --color-gain-soft: rgba(15, 118, 110, 0.10);
+  --color-gain: #047857;
+  --color-gain-strong: #00a805;
+  --color-gain-soft: rgba(4, 120, 87, 0.10);
 
   --color-loss: #b91c1c;
-  --color-loss-strong: #991b1b;
+  --color-loss-strong: #dc2626;
   --color-loss-fill: #b91c1c;
   --color-loss-soft: rgba(185, 28, 28, 0.09);
 
@@ -194,9 +200,10 @@
   --color-info: #0369a1;
   --color-info-soft: rgba(3, 105, 161, 0.10);
 
-  --owner-alex: #0369a1;
-  --owner-casey: #c2410c;
-  --owner-joint: #a16207;
+  --owner-alex: #4f46e5;
+  --owner-casey: #9333ea;
+  --owner-joint: #64748b;
+  --logo-beam: #0f766e;
 }
 /* Wide screens: section heads at 20px, and the dense tables' column heads may sit at the badge size. */
 @media (min-width: 1280px) {
@@ -3142,7 +3149,7 @@ form.add input:focus, form.add select:focus, form.add textarea:focus {
   letter-spacing: var(--label-tracking);
   text-transform: var(--label-case);
   color: var(--text-muted);
-  background: rgba(11, 18, 32, 0.80);
+  background: rgba(11, 11, 13, 0.84);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 2px 8px;
@@ -3150,6 +3157,50 @@ form.add input:focus, form.add select:focus, form.add textarea:focus {
   border: 1px solid rgba(255, 255, 255, 0.08);
   pointer-events: none;
   user-select: none;
+}
+
+/* Live pulsing endpoint dot on the trailing observation of a chart. */
+.chart-live-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+  background: var(--text-muted);
+  border: 2px solid var(--bg);
+}
+.chart-live-dot.tone-gain {
+  background: var(--gain-strong);
+}
+.chart-live-dot.tone-loss {
+  background: var(--loss-strong);
+}
+:root:not([data-theme='light']) .chart-live-dot.tone-gain {
+  background: radial-gradient(circle at 34% 30%, #ffffff 0 1px, transparent 1.6px), var(--gain-strong);
+}
+:root:not([data-theme='light']) .chart-live-dot.tone-loss {
+  background: radial-gradient(circle at 34% 30%, #ffffff 0 1px, transparent 1.6px), var(--loss-strong);
+}
+.chart-live-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  animation: chart-live-pulse 1.9s ease-out infinite;
+}
+.chart-live-dot.tone-gain::after { color: var(--gain-strong); }
+.chart-live-dot.tone-loss::after { color: var(--loss-strong); }
+.chart-live-dot.tone-neutral::after { display: none; }
+@keyframes chart-live-pulse {
+  0% { transform: scale(0.8); opacity: 0.55; }
+  80%, 100% { transform: scale(2.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-live-dot::after { animation: none; opacity: 0; }
 }
 
 /* Scrubber rule: a faint vertical hairline tracking the crosshair. The
@@ -3341,18 +3392,18 @@ form.add button[type="submit"]:active,
 
 :root {
   /* Mirror LiquidGlassKit `.regular` preset, dark-mode tuned for the
-   * Holdr Ink palette (--bg #0b1220). Tints are intentionally low-alpha
+   * Holdr Obsidian palette (--bg #000000). Tints are intentionally low-alpha
    * so the live backdrop carries the panel; the rim does the work. */
-  --glass-tint:        rgba(17, 26, 44, 0.62);
-  --glass-tint-strong: rgba(17, 26, 44, 0.80);
+  --glass-tint:        rgba(11, 11, 13, 0.86);
+  --glass-tint-strong: rgba(11, 11, 13, 0.94);
   --glass-blur:        18px;
   --glass-saturate:    150%;
   --glass-radius:      18px;
   /* Fresnel rim - perceptually two-tone (cool inner, warm outer)
    * approximating LiquidGlassKit's LCH-space lightness boost. */
-  --glass-rim-cool:    rgba(255, 255, 255, 0.14);
-  --glass-rim-warm:    rgba(52, 211, 153, 0.08);
-  --glass-rim-shadow:  rgba(0, 0, 0, 0.45);
+  --glass-rim-cool:    rgba(255, 255, 255, 0.12);
+  --glass-rim-warm:    rgba(255, 255, 255, 0.05);
+  --glass-rim-shadow:  rgba(0, 0, 0, 0.55);
   /* Top highlight - the 1px specular line that reads as glass thickness. */
   --glass-highlight:   rgba(255, 255, 255, 0.09);
   /* Glare streak alpha - bumps for hero, drops for chips. */
@@ -3545,165 +3596,89 @@ form.add button[type="submit"]:active,
   }
 }
 
-/* ---- Round 3 (3.B2): chart canvas, floating range pills, hi/lo corner labels ---- */
+/* ---- Robinhood-Obsidian open-canvas portfolio chart, underline range bar & High/Low readout ---- */
 .portfolio-chart-canvas {
-  /* Wraps the SVG + corner badges + range pills. The .portfolio-chart
-   * card itself remains a grid-of-rows; this canvas is one of those
-   * rows and serves as the absolute-positioning ancestor for the
-   * range-pill row and high/low badges that float over the chart.
-   *
-   * 2026-05-09 round 7: when the chart line is far from the floating
-   * pill capsule (e.g. 1Y view where the recent peak is right-edge
-   * but the curve sits in the lower 60% for most of the year), the
-   * capsule's heavy backdrop-blur had nothing to fuzz — it read as
-   * floating chrome on flat dark, which is the visionOS "glass over
-   * empty space" failure mode. We pin a soft brand-tinted radial
-   * bloom in the top-right of the canvas itself so the capsule
-   * always has atmospheric colour behind it for the blur to work. */
   position: relative;
   display: block;
-  isolation: isolate; /* contain blend modes inside the canvas */
-}
-.portfolio-chart-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      55% 60% at 90% 0%,
-      rgba(15, 118, 110, 0.20) 0%,
-      rgba(52, 211, 153, 0.06) 35%,
-      transparent 75%
-    ),
-    radial-gradient(
-      40% 50% at 100% 50%,
-      rgba(52, 211, 153, 0.05) 0%,
-      transparent 70%
-    );
-  z-index: 0;
+  isolation: isolate;
 }
 .portfolio-chart-canvas > * { position: relative; z-index: 1; }
+.chart-range-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
 .chart-floating-ranges {
-  /* Floating range capsule (top-left, ON TOP OF the chart canvas).
-   *
-   * 2026-05-09 (round 6): the user pointed out that the previous fix
-   * (topReserve=60 + dark-translucent capsule) was "blocking" the
-   * chart — keeping the peak from climbing into the upper-right
-   * region. That trades one bug (overlap) for a worse one (the
-   * capsule consumes prime data real estate).
-   *
-   * The iOS 26 / LiquidGlassKit answer is the opposite: the chart
-   * uses its full canvas, the line is *allowed* to climb behind the
-   * capsule, and the capsule's glass blurs/saturates whatever is
-   * behind it so the line refracts through instead of being blocked.
-   * That is what makes the surface feel like glass instead of like
-   * a slab.
-   *
-   * Tuning vs the previous round:
-   *   - topReserve in InteractiveChart: 60 -> 0 (data uses full canvas)
-   *   - background tint:                rgba 19,24,38,0.55 (glass-tint)
-   *                                     unchanged - low alpha, lets the
-   *                                     line refract through
-   *   - backdrop-filter blur:           14px -> 26px so chart detail
-   *                                     behind the capsule fuzzes into
-   *                                     a soft halo, not a sharp line
-   *   - backdrop-filter saturate:       150% -> 180% so any color that
-   *                                     does come through is enriched
-   *                                     (the LCH-ish chroma boost the
-   *                                     audit's research called out)
-   *   - extra inset highlight stack so labels stay legible against
-   *     whatever colour the chart is painting beneath them
-   *   - explicit -webkit-* prefix for Safari/iOS Web parity
-   */
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: var(--z-chart-overlay);
-  /* Self-tint: a top-to-bottom internal gradient so the capsule has
-   * its own internal radiance (visionOS pattern). When the chart
-   * line is right behind the capsule the backdrop-filter dominates;
-   * when there's nothing interesting behind, this gradient keeps
-   * the capsule looking like a thick piece of glass instead of a
-   * flat sticker. */
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.02) 50%,
-      rgba(0, 0, 0, 0.08) 100%
-    ),
-    var(--glass-tint);
-  border-color: transparent;
-  border-radius: 999px;
-  padding: 2px;
-  gap: 1px;
-  /* Heavy glass: aggressive blur + boosted saturation. The peak
-   * refracts through as a soft, color-enriched halo. */
-  backdrop-filter: blur(26px) saturate(180%);
-  -webkit-backdrop-filter: blur(26px) saturate(180%);
-  box-shadow:
-    /* Two-tone Fresnel rim - cool inner inset + warm bottom inset
-     * gives the perceptual lightness boost the LCH research called
-     * out (chalky white rims look cheap; warm-on-bottom looks
-     * crystalline). */
-    inset 0 0 0 0.5px var(--glass-rim-cool),
-    inset 0 1.5px 0 var(--glass-highlight),
-    inset 0 -1px 0 var(--glass-rim-warm),
-    /* Volumetric depth: hairline dark lift + ambient + a longer
-     * soft shadow that reads as the glass casting a subtle field
-     * onto the chart below. */
-    0 1px 0 var(--glass-rim-shadow),
-    0 12px 32px rgba(0, 0, 0, 0.38),
-    0 24px 48px rgba(15, 118, 110, 0.10);
-}
-/* Pill label legibility through glass.
- * When the chart line refracts behind the capsule, the locally
- * blurred-and-tinted area can drop below WCAG-AA against white
- * label text. A tight 1 px text-shadow with the brand surface tone
- * gives the labels a thin ground-glass etched look that stays
- * readable regardless of what the chart is doing underneath. */
-.chart-floating-ranges .seg {
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .chart-floating-ranges {
-    background: var(--surface);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: inset 0 0 0 1px var(--line);
-  }
+  /* Robinhood signature range bar: active range lit in the trend color with a crisp 2px bottom indicator. */
+  position: static;
+  order: 0;
+  width: auto;
+  max-width: 100%;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  gap: 6px;
+  box-shadow: none;
 }
 .chart-floating-ranges .seg {
-  /* Tighter than the default segmented control: 1.5 px less vertical,
-   * 2 px less horizontal -> ~80 px narrower row across 8 buttons. */
-  padding: 4px 9px;
-  border-radius: 999px;
+  position: relative;
+  padding: 8px 10px 10px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
   font-size: var(--text-help);
-  letter-spacing: 0.2px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: none;
+}
+.chart-floating-ranges .seg:hover {
+  color: var(--text);
+  background: transparent;
 }
 .chart-floating-ranges .seg.on {
-  background: rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: var(--gain-strong);
+  box-shadow: none;
+}
+.chart-floating-ranges[data-tone='loss'] .seg.on {
+  color: var(--loss-strong);
+}
+.chart-floating-ranges[data-tone='neutral'] .seg.on {
   color: var(--text);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.10),
-    0 0 0 1px color-mix(in srgb, var(--brand) 38%, transparent),
-    0 4px 10px rgba(15, 118, 110, 0.22);
+}
+.chart-floating-ranges .seg.on::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+.chart-extremes {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-shrink: 0;
 }
 @media (max-width: 600px) {
-  /* On phone the chart is short and 8 floating pills cover the data.
-   * Drop them back below the chart for narrow viewports. */
+  .chart-range-row {
+    display: block;
+    margin-top: 6px;
+  }
   .chart-floating-ranges {
     position: static;
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
     width: 100%;
-    margin-top: 8px;
     background: transparent;
-    border-radius: 10px;
-    gap: 1px;
+    border-radius: 0;
+    gap: 0;
     padding: 0;
     box-shadow: none;
     backdrop-filter: none;
@@ -3711,9 +3686,13 @@ form.add button[type="submit"]:active,
   }
   .chart-floating-ranges .seg {
     min-width: 0;
-    padding: 6px 0;
-    border-radius: 7px;
+    padding: 8px 0 10px;
+    border-radius: 0;
     font-size: var(--text-help);
+  }
+  .chart-floating-ranges .seg.on::after {
+    left: 2px;
+    right: 2px;
   }
   .portfolio-chart .trade-marker-badge {
     display: none;
@@ -3723,50 +3702,43 @@ form.add button[type="submit"]:active,
     font-size: var(--text-help);
     white-space: nowrap;
   }
-  /* High/low values remain available through the scrubber. Fixed corner
-   * labels collide with the two-row range control on narrow cards. */
-  .portfolio-chart-canvas .chart-extreme { display: none; }
+  .chart-extremes { display: none; }
 }
 .chart-extreme {
-  position: absolute;
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
   font-size: var(--text-help);
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
-  background: rgba(11, 18, 32, 0.76);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 999px;
   pointer-events: none;
-  z-index: 2;
-  padding: 2px 9px;
-}
-.chart-extreme-high {
-  top: 10px;
-  /* Sit to the left of the right-edge Start baseline pill so they never collide when start is near peak. */
-  right: 62px;
-}
-.chart-extreme-low {
-  bottom: 36px; /* above the segmented-ranges bottom row on mobile */
-  left: 10px;
-}
-@media (min-width: 601px) {
-  .chart-extreme-low { bottom: 10px; }
 }
 .chart-extreme-label {
   text-transform: var(--label-case);
   letter-spacing: var(--label-tracking);
   font-size: var(--text-help);
-  opacity: 0.85;
+  color: var(--text-soft);
 }
 .chart-extreme-value {
   color: var(--text);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
   font-weight: 500;
 }
+.chart-crosshair-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+  background: var(--text-muted);
+  border: 2px solid var(--bg);
+}
+.chart-crosshair-dot.tone-gain { background: var(--gain-strong); }
+.chart-crosshair-dot.tone-loss { background: var(--loss-strong); }
+.chart-crosshair-dot.unreliable { background: var(--warning); }
 /* Round 3 (3.B4): net-invested figure in tx-summary stat strip. */
 .tx-net-positive { color: var(--gain); }
 .tx-net-negative { color: var(--loss); }
@@ -4824,6 +4796,12 @@ button:focus:not(:focus-visible) { outline: none; }
   align-items: center;
   gap: 10px;
 }
+/* The Holdr lockup (icons.tsx HoldrLogotype): vault cheeks & letters in text colour, ascending beam from --logo-beam. */
+.brand-logotype {
+  display: block;
+  flex-shrink: 0;
+  color: var(--text);
+}
 .brand-mark {
   display: block;
   flex-shrink: 0;
@@ -4863,10 +4841,7 @@ button:focus:not(:focus-visible) { outline: none; }
   cursor: pointer;
   background: var(--brand-fill);
   color: var(--on-fill);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 0 0 1px rgba(52, 211, 153, 0.32),
-    0 2px 6px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
   transition: background-color 140ms ease, filter 120ms var(--ease-spring), transform 120ms var(--ease-spring);
 }
 .login-form button[type="submit"]:hover { background: var(--brand-fill-hover); }
@@ -4964,4 +4939,163 @@ button:focus:not(:focus-visible) { outline: none; }
 }
 @media (forced-colors: active) {
   .fold-chevron { color: ButtonText; }
+}
+
+/* ============================================================================
+ * Robinhood-Obsidian Crisp Dark Craft (Screen Dark Mode Only)
+ * True #000000 OLED canvas, crisp 2px vector line with whisper optical sheen
+ * and jewel-facet live endpoint dot, unboxed holdings/accounts/everyday panels
+ * separated by razor hairlines, and obsidian lacquer for floating layers.
+ * ============================================================================ */
+@media screen {
+:root:not([data-theme='light']) .portfolio-chart {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 6px 0 10px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:root:not([data-theme='light']) .portfolio-chart::before {
+  display: none;
+}
+:root:not([data-theme='light']) .portfolio-chart-value {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+:root:not([data-theme='light']) .symbol-chart-line {
+  stroke-width: 2;
+  filter: none;
+}
+:root:not([data-theme='light']) .portfolio-chart .symbol-chart-area {
+  opacity: 0.22;
+}
+:root:not([data-theme='light']) .symbol-chart-baseline {
+  stroke: rgba(255, 255, 255, 0.26);
+  stroke-dasharray: 1 5;
+}
+:root:not([data-theme='light']) .chart-baseline-label {
+  background: #000000;
+  border: 0;
+  padding: 0 4px;
+  color: var(--text-soft);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:root:not([data-theme='light']) h2,
+:root:not([data-theme='light']) h3,
+:root:not([data-theme='light']) .account-name,
+:root:not([data-theme='light']) .account-value {
+  font-weight: 600;
+  color: #f2f2f5;
+}
+:root:not([data-theme='light']) .holding-badge.theme {
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+:root:not([data-theme='light']) .account.combined,
+:root:not([data-theme='light']) .account:not(.combined),
+:root:not([data-theme='light']) .accounts-card,
+:root:not([data-theme='light']) .manual-prices,
+:root:not([data-theme='light']) .spending-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+:root:not([data-theme='light']) .accounts-card {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 4px;
+}
+:root:not([data-theme='light']) .manual-prices {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 8px;
+}
+:root:not([data-theme='light']) .spending-panel {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0 22px;
+}
+:root:not([data-theme='light']) .account.combined > .account-header {
+  padding: 18px 0 14px;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+}
+:root:not([data-theme='light']) .account.combined > .combined-toolbar {
+  padding: 10px 0;
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+}
+:root:not([data-theme='light']) .combined-toolbar .segmented {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  gap: 6px;
+}
+:root:not([data-theme='light']) .combined-toolbar .segmented .seg {
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: var(--text-soft);
+}
+:root:not([data-theme='light']) .combined-toolbar .segmented .seg.on {
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffffff;
+  box-shadow: none;
+}
+:root:not([data-theme='light']) .account.combined .holdings th {
+  background: transparent;
+  color: var(--text-soft);
+}
+:root:not([data-theme='light']) .account.combined .holdings th:first-child,
+:root:not([data-theme='light']) .account.combined .holdings td:first-child {
+  padding-left: 2px;
+  background: var(--bg);
+}
+:root:not([data-theme='light']) .account.combined .holdings th:last-child,
+:root:not([data-theme='light']) .account.combined .holdings td:last-child {
+  padding-right: 2px;
+}
+:root:not([data-theme='light']) .account.combined .holdings tbody tr:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+:root:not([data-theme='light']) .account.combined .holdings tfoot td {
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+:root:not([data-theme='light']) .account.combined .holdings tr.chart-row td,
+:root:not([data-theme='light']) .account.combined .holdings tr.contributors td {
+  background: #0a0a0c;
+}
+:root:not([data-theme='light']) .ticker-banner {
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+:root:not([data-theme='light']) .mode-switch {
+  background: #0a0a0c;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+:root:not([data-theme='light']) .spending-detail {
+  background: #0e0e11;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+:root:not([data-theme='light']) .spark-buy,
+:root:not([data-theme='light']) .spark-sell,
+:root:not([data-theme='light']) .spark-mixed {
+  fill: rgba(255, 255, 255, 0.85);
+  stroke: #000000;
+  stroke-width: 1;
+}
+@media (min-width: 720px) {
+  :root:not([data-theme='light']) .spending-toolbar .spending-button,
+  :root:not([data-theme='light']) .spending-toolbar .spending-period,
+  :root:not([data-theme='light']) .spending-toolbar .spending-icon-button {
+    border-radius: 999px;
+  }
+  :root:not([data-theme='light']) .spending-toolbar .spending-select select,
+  :root:not([data-theme='light']) .spending-toolbar .spending-search input {
+    border-radius: 12px;
+  }
+}
 }

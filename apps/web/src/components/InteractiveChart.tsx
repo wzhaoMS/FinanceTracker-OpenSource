@@ -56,6 +56,8 @@ export interface InteractiveChartProps {
   onHoverChange: (i: number | null) => void;
   /** Optional aria-label override; defaults to "Price chart". */
   ariaLabel?: string;
+  /** Optional label for the start-value baseline pill (defaults to "Start"). */
+  baselineLabel?: string;
   /**
    * Extra space (in viewBox units, ~ CSS px) reserved at the top of the
    * chart for an absolutely-positioned overlay (e.g. floating range
@@ -89,6 +91,7 @@ export function InteractiveChart({
   hoveredIndex,
   onHoverChange,
   ariaLabel,
+  baselineLabel,
   topReserve = 0,
   tradeMarkers = [],
   accountIdToName,
@@ -388,7 +391,7 @@ export function InteractiveChart({
         />
       ) : null}
       {!hasUnreliablePoints ? (
-        <line x1={path.xs[0]} y1={path.zeroY} x2={path.xs[path.xs.length - 1]} y2={path.zeroY} className="symbol-chart-baseline" />
+        <line x1={0} y1={path.zeroY} x2={W} y2={path.zeroY} className="symbol-chart-baseline" />
       ) : null}
       <path d={path.area} className="symbol-chart-area" fill={`url(#${gradId})`} />
       <path
@@ -507,6 +510,27 @@ export function InteractiveChart({
         ) : null}
       </button>
     ))}
+    {crosshair ? (
+      <span
+        className={`chart-crosshair-dot tone-${tone}${hoveredIndex != null && points[hoveredIndex]?.unreliable ? ' unreliable' : ''}`}
+        aria-hidden
+        style={{
+          left: `${(crosshair.x / W) * 100}%`,
+          top: `${(crosshair.y / H) * 100}%`,
+        }}
+      />
+    ) : null}
+    {/* Live endpoint pulse dot when not scrubbing a historical point. */}
+    {!hasReliabilityGaps && !hasUnreliablePoints && !crosshair && points.length > 1 ? (
+      <span
+        className={`chart-live-dot tone-${tone}`}
+        aria-hidden
+        style={{
+          left: `${(path.lastX / W) * 100}%`,
+          top: `${(path.lastY / H) * 100}%`,
+        }}
+      />
+    ) : null}
     {/* Baseline label, anchored to the first-point y position. The
         SVG uses preserveAspectRatio="none" so any <text> inside would
         stretch; render it as HTML positioned via top:% calc instead. */}
@@ -516,7 +540,7 @@ export function InteractiveChart({
         aria-hidden
         style={{ top: `${(path.zeroY / H) * 100}%` }}
       >
-        Start
+        {baselineLabel ?? 'Start'}
       </span>
     ) : null}
     {crosshairPct != null ? (
@@ -572,7 +596,7 @@ export function InteractiveChart({
   );
 }
 
-interface PathBundle { d: string; area: string; zeroY: number; xs: number[] }
+interface PathBundle { d: string; area: string; zeroY: number; xs: number[]; lastX: number; lastY: number }
 interface ValueRange { min: number; max: number }
 type CurveKind = 'linear' | 'monotone';
 type TradeMarkerKind = 'buy' | 'sell' | 'mixed';
@@ -640,7 +664,8 @@ function buildPath(
   const d = lineParts.join('');
   const area = areaParts.join('');
   const [, zeroY] = xy(0, points[0].value);
-  return { d, area, zeroY, xs };
+  const [lastX, lastY] = xy(points.length - 1, points[points.length - 1].value);
+  return { d, area, zeroY, xs, lastX, lastY };
 }
 
 function buildMonotonePath(coordinates: Array<[number, number]>): string {

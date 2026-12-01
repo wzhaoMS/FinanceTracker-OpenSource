@@ -507,6 +507,7 @@ export function PortfolioHistoryChart({ accountIds, title = 'Portfolio', returnT
             hoveredIndex={hoveredIndex}
             onHoverChange={setHoveredIndex}
             ariaLabel={`${headerTitle} chart`}
+            baselineLabel="0%"
             tradeMarkers={transactions}
             accountIdToName={accountIdToName}
             adaptiveSampling
@@ -529,18 +530,13 @@ export function PortfolioHistoryChart({ accountIds, title = 'Portfolio', returnT
             domainFrom={useRequestedDomain ? coverage!.requestedFrom : sessionWindow?.from}
             domainTo={useRequestedDomain ? coverage!.requestedTo : sessionWindow?.to}
             showUnobservedRegion={showUnobservedPrefix}
+            baselineLabel={points.length > 0 ? formatCurrency(points[0].value) : undefined}
             adaptiveSampling
             referencePoints={referencePoints.map((point) => ({ t: point.t, value: point.value }))}
             formatReferencePoint={(point) => ({
               primary: formatCurrency(point.value),
               secondary: `${formatHoverLabel(point.t, range)} · Backtest reference`,
             })}
-            // Round 5: glass over data, not glass blocking data. The
-            // floating range pill is now real liquid glass (high blur
-            // + saturate). The chart line is allowed to climb behind
-            // the capsule and refract through it — that is the iOS 26
-            // "data lives behind the chrome" effect. Reserving canvas
-            // space at the top would defeat the whole point.
             topReserve={0}
           />
         ) : data && points.length === 1 ? (
@@ -554,40 +550,16 @@ export function PortfolioHistoryChart({ accountIds, title = 'Portfolio', returnT
               : 'No data in the selected range.'}
           </div>
         )}
+      </div>
 
-        {/* Period high / low corner labels. Robinhood / Public both
-            show these as faint chips so the line has gain magnitude
-            context, not just gain feel. Hidden on the hover crosshair
-            since the scrubber tooltip is the primary readout then. */}
-        {returnMode ? (
-          returnPercents.length > 1 && hoveredReturn == null ? (
-            <>
-              <div className="chart-extreme chart-extreme-high">
-                <span className="chart-extreme-label">High</span>
-                <span className="chart-extreme-value">{formatPercent(returnHigh)}</span>
-              </div>
-              <div className="chart-extreme chart-extreme-low">
-                <span className="chart-extreme-label">Low</span>
-                <span className="chart-extreme-value">{formatPercent(returnLow)}</span>
-              </div>
-            </>
-          ) : null
-        ) : data && latestSegment.length > 1 && !showCrosshair && !hasPartialObservedCoverage && !hasUnreliableHistory ? (
-          <>
-            <div className="chart-extreme chart-extreme-high">
-              <span className="chart-extreme-label">High</span>
-              <span className="chart-extreme-value">{formatCurrency(periodHigh)}</span>
-            </div>
-            <div className="chart-extreme chart-extreme-low">
-              <span className="chart-extreme-label">Low</span>
-              <span className="chart-extreme-value">{formatCurrency(periodLow)}</span>
-            </div>
-          </>
-        ) : null}
-
-        {/* Range segmented control floats top-right inside the chart
-            canvas, mirroring Public / Wealthfront / Robinhood web. */}
-        <div className="segmented symbol-chart-ranges chart-floating-ranges" role="group" aria-label="Time range">
+      {/* Robinhood trend-colored underline range bar + clean right-aligned High/Low readout on the same baseline. */}
+      <div className="chart-range-row">
+        <div
+          className="segmented symbol-chart-ranges chart-floating-ranges"
+          role="group"
+          aria-label="Time range"
+          data-tone={returnMode ? returnLineTone : periodShown.tone}
+        >
           {visibleRanges.map((r) => (
             <button
               key={r}
@@ -600,6 +572,31 @@ export function PortfolioHistoryChart({ accountIds, title = 'Portfolio', returnT
             </button>
           ))}
         </div>
+        {returnMode ? (
+          returnPercents.length > 1 && hoveredReturn == null ? (
+            <div className="chart-extremes">
+              <div className="chart-extreme chart-extreme-high">
+                <span className="chart-extreme-label">High</span>
+                <span className="chart-extreme-value">{formatPercent(returnHigh)}</span>
+              </div>
+              <div className="chart-extreme chart-extreme-low">
+                <span className="chart-extreme-label">Low</span>
+                <span className="chart-extreme-value">{formatPercent(returnLow)}</span>
+              </div>
+            </div>
+          ) : null
+        ) : data && latestSegment.length > 1 && !showCrosshair && !hasPartialObservedCoverage && !hasUnreliableHistory ? (
+          <div className="chart-extremes">
+            <div className="chart-extreme chart-extreme-high">
+              <span className="chart-extreme-label">High</span>
+              <span className="chart-extreme-value">{formatCurrency(periodHigh)}</span>
+            </div>
+            <div className="chart-extreme chart-extreme-low">
+              <span className="chart-extreme-label">Low</span>
+              <span className="chart-extreme-value">{formatCurrency(periodLow)}</span>
+            </div>
+          </div>
+        ) : null}
       </div>
 
       {/* Sprint 1: approximation reasons live exclusively in the (i)

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="hlc-dark-title">
+<title id="hlc-dark-title">Live demo portfolio chart in Holdr dark Obsidian theme showing synthetic household value $842,310.42 (+12.39% over 1Y) with a pulsing live indicator.</title>
+<defs>
+<linearGradient id="hlc-dark-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0D0D10"/><stop offset="1" stop-color="#050507"/></linearGradient>
+<linearGradient id="hlc-dark-area" x1="0" y1="154" x2="0" y2="324" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00C805" stop-opacity=".22"/><stop offset=".68" stop-color="#00C805" stop-opacity=".04"/><stop offset="1" stop-color="#00C805" stop-opacity="0"/></linearGradient>
+<radialGradient id="hlc-dark-beacon" cx="1074" cy="170" r="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00E013" stop-opacity=".38"/><stop offset="1" stop-color="#00E013" stop-opacity="0"/></radialGradient>
+<clipPath id="hlc-dark-clip"><rect width="1200" height="420" rx="22"/></clipPath>
+<style>
+text{font-family:Geist, 'Geist Variable', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif}
+.hlc-mono{font-family:'Geist Mono', 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;font-variant-numeric:tabular-nums}
+.hlc-title{font-size:15px;font-weight:500;fill:#9A9EA6}
+.hlc-live-txt{font-size:11px;font-weight:700;letter-spacing:.9px;fill:#00E013}
+.hlc-chip-txt{font-size:12px;font-weight:500;fill:#9A9EA6}
+.hlc-seg-txt{font-size:12px;font-weight:600;fill:#9A9EA6}
+.hlc-seg-on{fill:#FFFFFF}
+.hlc-kpi{font-size:40px;font-weight:700;letter-spacing:-1.1px;fill:#FFFFFF;font-variant-numeric:tabular-nums}
+.hlc-delta{font-size:15px;font-weight:600;fill:#00E013;font-variant-numeric:tabular-nums}
+.hlc-sub{font-size:14px;font-weight:400;fill:#9A9EA6}
+.hlc-base-txt{font-size:11.5px;font-weight:500;fill:#9A9EA6}
+.hlc-tag-txt{font-size:12px;font-weight:600;fill:#00E013}
+.hlc-range{font-size:13px;font-weight:600;fill:#757982}
+.hlc-range-on{fill:#00E013}
+.hlc-ext-k{font-size:12.5px;font-weight:500;fill:#757982}
+.hlc-ext-v{font-size:13px;font-weight:600;fill:#E2E8F0}
+.hlc-leg{font-size:12.5px;font-weight:500;fill:#9A9EA6}
+.hlc-foot{font-size:12px;font-weight:500;fill:#757982}
+.hlc-live-dot{animation:hlc-blink 1.5s ease-in-out infinite}
+.hlc-live-halo{transform-origin:244px 41px;animation:hlc-pill-pulse 1.5s ease-out infinite}
+.hlc-beacon{animation:hlc-beacon-breathe 1.9s ease-in-out infinite}
+.hlc-ring-1{transform-origin:1074px 170px;animation:hlc-sonar 1.9s cubic-bezier(.22,1,.36,1) infinite}
+.hlc-ring-2{transform-origin:1074px 170px;animation:hlc-sonar 1.9s cubic-bezier(.22,1,.36,1) .95s infinite}
+.hlc-core{transform-origin:1074px 170px;animation:hlc-core-blink 1.9s ease-in-out infinite}
+.hlc-tail{animation:hlc-tail-glow 1.9s ease-in-out infinite}
+.hlc-pill-dot{animation:hlc-blink 1.5s ease-in-out infinite}
+@keyframes hlc-blink{0%,100%{opacity:1}50%{opacity:.28}}
+@keyframes hlc-pill-pulse{0%{transform:scale(.85);opacity:.65}80%,100%{transform:scale(2.2);opacity:0}}
+@keyframes hlc-beacon-breathe{0%,100%{opacity:.85}50%{opacity:.22}}
+@keyframes hlc-sonar{0%{transform:scale(.75);opacity:.72}85%,100%{transform:scale(3.4);opacity:0}}
+@keyframes hlc-core-blink{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.16);opacity:.82}}
+@keyframes hlc-tail-glow{0%,100%{opacity:.95}50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){
+.hlc-live-dot,.hlc-live-halo,.hlc-beacon,.hlc-ring-1,.hlc-ring-2,.hlc-core,.hlc-tail,.hlc-pill-dot{animation:none}
+.hlc-ring-1{opacity:.35;transform:scale(2)}
+.hlc-ring-2,.hlc-live-halo{opacity:0}
+}
+</style>
+</defs>
+<g clip-path="url(#hlc-dark-clip)">
+<rect width="1200" height="420" fill="url(#hlc-dark-bg)"/>
+<line x1="22" y1="1" x2="1178" y2="1" stroke="#FFFFFF" stroke-opacity=".14"/>
+<circle class="hlc-beacon" cx="1074" cy="170" r="64" fill="url(#hlc-dark-beacon)"/>
+<g transform="translate(36 29) scale(0.75)">
+<rect width="32" height="32" rx="7" fill="#0B1220"/>
+<rect x=".4" y=".4" width="31.2" height="31.2" rx="6.6" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width=".8"/>
+<path fill="#F8FAFC" d="M12.2 28L17.4 22.8L21.2 22.8C22.08 22.8 22.8 22.08 22.8 21.2L22.8 17.4L28 12.2L28 22.8C28 25.67 25.67 28 22.8 28ZM9.2 4L19.8 4L14.6 9.2L10.8 9.2C9.92 9.2 9.2 9.92 9.2 10.8L9.2 14.6L4 19.8L4 9.2C4 6.33 6.33 4 9.2 4Z"/>
+<path fill="#34D399" d="M27.73 7.53L7.53 27.73C6 27.21 4.79 26 4.27 24.47L24.47 4.27C26 4.79 27.21 6 27.73 7.53Z"/>
+</g>
+<text class="hlc-title" x="70" y="46">Household portfolio</text>
+<rect x="230" y="29" width="60" height="24" rx="12" fill="#00C805" fill-opacity=".13" stroke="#00E013" stroke-opacity=".3"/>
+<circle class="hlc-live-halo" cx="244" cy="41" r="4" fill="none" stroke="#00E013" stroke-width="1.3"/>
+<circle class="hlc-live-dot" cx="244" cy="41" r="3.4" fill="#00E013"/>
+<text class="hlc-live-txt" x="254" y="45">LIVE</text>
+<rect x="862" y="28" width="184" height="26" rx="13" fill="#FFFFFF" fill-opacity=".04" stroke="#FFFFFF" stroke-opacity=".09"/>
+<text class="hlc-chip-txt hlc-mono" x="954" y="45" text-anchor="middle">Demo data · 127.0.0.1</text>
+<rect x="1058" y="28" width="106" height="26" rx="13" fill="#121215" stroke="#FFFFFF" stroke-opacity=".1"/>
+<rect x="1061" y="31" width="50" height="20" rx="10" fill="#1E1E24"/>
+<text class="hlc-seg-txt hlc-seg-on" x="1086" y="45" text-anchor="middle">Value</text>
+<text class="hlc-seg-txt" x="1136" y="45" text-anchor="middle">Return</text>
+<text class="hlc-kpi" x="36" y="102">$842,310.42</text>
+<text class="hlc-delta" x="36" y="128">▲ +$92,840.18 (+12.39%)<tspan class="hlc-sub"> · 1Y · 5 accounts (Brokerage, Roth IRA, 401(k), HSA, Gold)</tspan></text>
+<path fill="none" stroke="#FFFFFF" stroke-opacity=".05" d="M36 176H1164M36 234H1164"/>
+<line x1="36" y1="292" x2="1164" y2="292" stroke="#FFFFFF" stroke-opacity=".18" stroke-dasharray="3 5"/>
+<rect x="1062" y="281" width="102" height="22" rx="11" fill="#0B0B0D" stroke="#FFFFFF" stroke-opacity=".1"/>
+<text class="hlc-base-txt hlc-mono" x="1113" y="296" text-anchor="middle">Start $749k</text>
+<path fill="url(#hlc-dark-area)" d="M36,292L64,284L92,287L120,280L148,283L176,271L204,274L232,265L260,259L288,266L316,256L344,248L372,253L400,261L428,255L456,244L484,247L512,238L540,231L568,236L596,227L624,221L652,226L680,217L708,210L736,214L764,204L792,197L820,202L848,191L876,184L904,189L932,179L960,183L988,175L1016,178L1040,164L1058,172L1074,170L1074,322L36,322Z"/>
+<path fill="none" stroke="#00C805" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" d="M36,292L64,284L92,287L120,280L148,283L176,271L204,274L232,265L260,259L288,266L316,256L344,248L372,253L400,261L428,255L456,244L484,247L512,238L540,231L568,236L596,227L624,221L652,226L680,217L708,210L736,214L764,204L792,197L820,202L848,191L876,184L904,189L932,179L960,183L988,175L1016,178L1040,164L1058,172L1074,170"/>
+<path class="hlc-tail" fill="none" stroke="#00E013" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" d="M988,175L1016,178L1040,164L1058,172L1074,170"/>
+<circle class="hlc-ring-1" cx="1074" cy="170" r="6" fill="none" stroke="#00E013" stroke-width="1.6"/>
+<circle class="hlc-ring-2" cx="1074" cy="170" r="6" fill="none" stroke="#00E013" stroke-width="1.4"/>
+<g class="hlc-core">
+<circle cx="1074" cy="170" r="5.5" fill="#00E013" stroke="#000000" stroke-width="2.5"/>
+<circle cx="1072.3" cy="168.3" r="1.3" fill="#FFFFFF" fill-opacity=".95"/>
+</g>
+<rect x="1096" y="158" width="68" height="24" rx="12" fill="#0E1A10" stroke="#00E013" stroke-opacity=".35"/>
+<circle class="hlc-pill-dot" cx="1107" cy="170" r="2.6" fill="#00E013"/>
+<text class="hlc-tag-txt hlc-mono" x="1115" y="174.5">$842k</text>
+<line x1="36" y1="336" x2="1164" y2="336" stroke="#FFFFFF" stroke-opacity=".08"/>
+<text class="hlc-range" x="46" y="362" text-anchor="middle">1D</text>
+<text class="hlc-range" x="92" y="362" text-anchor="middle">1W</text>
+<text class="hlc-range" x="138" y="362" text-anchor="middle">1M</text>
+<text class="hlc-range" x="184" y="362" text-anchor="middle">3M</text>
+<text class="hlc-range" x="234" y="362" text-anchor="middle">YTD</text>
+<text class="hlc-range hlc-range-on" x="284" y="362" text-anchor="middle">1Y</text>
+<rect x="272" y="369" width="24" height="2" rx="1" fill="#00C805"/>
+<text class="hlc-range" x="328" y="362" text-anchor="middle">5Y</text>
+<text class="hlc-range" x="374" y="362" text-anchor="middle">ALL</text>
+<text x="1164" y="362" text-anchor="end"><tspan class="hlc-ext-k">High </tspan><tspan class="hlc-ext-v hlc-mono">$848,920</tspan><tspan class="hlc-ext-k" dx="14">Low </tspan><tspan class="hlc-ext-v hlc-mono">$738,110</tspan></text>
+<circle cx="42" cy="396" r="4" fill="#00C805"/><text class="hlc-leg" x="52" y="400">Stocks &amp; ETFs 81.4%</text>
+<circle cx="204" cy="396" r="4" fill="#F5CE62"/><text class="hlc-leg" x="214" y="400">Gold &amp; silver 11.8%</text>
+<circle cx="358" cy="396" r="4" fill="#9A9EA6"/><text class="hlc-leg" x="368" y="400">Cash 6.8%</text>
+<text class="hlc-foot" x="1164" y="400" text-anchor="end">Local SQLite · Zero cloud · Read-only MCP</text>
+</g>
+<rect x=".5" y=".5" width="1199" height="419" rx="21.5" fill="none" stroke="#FFFFFF" stroke-opacity=".1"/>
+</svg>

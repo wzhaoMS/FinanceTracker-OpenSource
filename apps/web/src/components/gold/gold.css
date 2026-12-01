@@ -328,7 +328,103 @@
 @media (prefers-reduced-motion: reduce) {
   .gold .gold-row-chevron { transition: none; }
 }
+/* Robinhood Obsidian dark mode for Gold: unboxed #000000 canvas, hairline separators, champagne gold highlights. */
+@media screen {
+:root:not([data-theme='light']) .gold {
+  gap: 10px;
+}
+:root:not([data-theme='light']) .gold .gold-card,
+:root:not([data-theme='light']) .gold .gold-totals,
+:root:not([data-theme='light']) .gold .gold-result,
+:root:not([data-theme='light']) .gold .gold-holding {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 8px 0 14px;
+  gap: 8px;
+  box-shadow: none;
+}
+:root:not([data-theme='light']) .gold .gold-totals {
+  border-top: 1px solid rgba(245, 206, 98, 0.28);
+  padding-top: 14px;
+}
+:root:not([data-theme='light']) .gold .gold-confirm-row,
+:root:not([data-theme='light']) .gold .gold-cycle,
+:root:not([data-theme='light']) .gold .gold-receipts {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+:root:not([data-theme='light']) .gold .gold-chip {
+  border: 0;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  color: var(--text-muted);
+}
+:root:not([data-theme='light']) .gold .gold-chip:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+:root:not([data-theme='light']) .gold .gold-chip.active {
+  background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 1px 2px #000000;
+}
+:root:not([data-theme='light']) .gold .gold-button {
+  border: 0;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+:root:not([data-theme='light']) .gold .gold-button:not(.primary):hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+}
+:root:not([data-theme='light']) .gold .gold-button.primary {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 600;
+  box-shadow: none;
+}
+:root:not([data-theme='light']) .gold .gold-button.primary:hover:not(:disabled) {
+  background: var(--brand-fill-hover, #e8e8ec);
+  color: #000000;
+}
+:root:not([data-theme='light']) .gold .gold-row {
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+:root:not([data-theme='light']) .gold .gold-row-toggle {
+  border-radius: 0;
+  padding-inline: 0;
+}
+:root:not([data-theme='light']) .gold .gold-row-toggle:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+@media (min-width: 900px) {
+  :root:not([data-theme='light']) .gold .gold-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+}
+@media (min-width: 1024px) {
+  :root:not([data-theme='light']) .gold .gold-totals .gold-money-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 28px;
+  }
+}
+:root:not([data-theme='light']) .gold .gold-plot {
+  min-height: 180px;
+}
+}
+
 @media (forced-colors: active) {
   .gold .gold-swatch, .gold .gold-plot-gap rect { background: CanvasText; fill: CanvasText; }
-  .gold .gold-chip.active { border-color: Highlight; }
+  .gold .gold-chip,
+  :root:not([data-theme='light']) .gold .gold-chip,
+  .gold .gold-button,
+  :root:not([data-theme='light']) .gold .gold-button { border: 1px solid ButtonText; }
+  .gold .gold-chip.active,
+  :root:not([data-theme='light']) .gold .gold-chip.active { border: 2px solid Highlight; }
 }

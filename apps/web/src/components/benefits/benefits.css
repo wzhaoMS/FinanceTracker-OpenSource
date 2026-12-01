@@ -417,6 +417,69 @@
   .benefits-partial input { min-height: 44px; }
 }
 
+/* Robinhood Obsidian dark mode for Benefits: unboxed #000000 canvas, hairline dividers, champagne gold foil credits. */
+@media screen {
+:root:not([data-theme='light']) .benefits .benefits-hero,
+:root:not([data-theme='light']) .benefits .spending-panel.benefits-reminders,
+:root:not([data-theme='light']) .benefits .spending-panel.benefits-summary,
+:root:not([data-theme='light']) .benefits .benefits-group,
+:root:not([data-theme='light']) .benefits .benefits-card {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 0 18px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+:root:not([data-theme='light']) .benefits .benefits-group[data-foldable] {
+  padding: 10px 0;
+}
+:root:not([data-theme='light']) .benefits .benefits-kpi {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+}
+:root:not([data-theme='light']) .benefits .benefits-kpi:first-child {
+  padding-left: 0;
+}
+:root:not([data-theme='light']) .benefits .benefits-kpi:last-child {
+  border-right: 0;
+}
+:root:not([data-theme='light']) .benefits .benefits-kpi:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+:root:not([data-theme='light']) .benefits .benefits-kpi-value,
+:root:not([data-theme='light']) .benefits .benefits-figure-value {
+  font-weight: 600;
+}
+:root:not([data-theme='light']) .benefits .benefits-kpi[data-kpi='left'] .benefits-kpi-value {
+  color: #ffffff;
+  font-weight: 700;
+}
+:root:not([data-theme='light']) .benefits .benefits-kpi[data-kpi='used'] .benefits-kpi-value,
+:root:not([data-theme='light']) .benefits .benefits-figure[data-figure='used'] .benefits-figure-value {
+  background: linear-gradient(180deg, #fff0b8, #f5ce62 52%, #c99a2e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+:root:not([data-theme='light']) .benefits .benefits-toolbar .spending-periods {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  gap: 2px;
+}
+:root:not([data-theme='light']) .benefits .benefits-toolbar .spending-period:not(.active) {
+  background: transparent;
+  box-shadow: none;
+}
+:root:not([data-theme='light']) .benefits .benefits-toolbar .spending-period:not(.active):hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+}
+
 /* ---- Forced colours: what the colours told stays drawn ----
  * Forced colours drop backgrounds and shadows. Every fill, whatever its state, takes the system's Highlight on a
  * track edged in the text colour; a period or a meter with no figure yet keeps a dashed edge for its hatching;
@@ -433,4 +496,11 @@
   .benefits-cell[aria-pressed='true'] { padding: 4px 1px; border: 2px solid Highlight; box-shadow: none; }
   .benefits-grid[data-count='1'] .benefits-cell[aria-pressed='true'] { padding: 3px 11px; }
   .benefits-owner-dot { forced-color-adjust: none; background: CanvasText; }
+  :root:not([data-theme='light']) .benefits .benefits-kpi[data-kpi='used'] .benefits-kpi-value,
+  :root:not([data-theme='light']) .benefits .benefits-figure[data-figure='used'] .benefits-figure-value {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: CanvasText;
+  }
 }

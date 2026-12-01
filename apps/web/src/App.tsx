@@ -13,7 +13,7 @@ import { SpendingPanel } from './components/spending/SpendingPanel';
 import { GoldPage } from './components/gold/GoldPage';
 import { LoginScreen } from './components/LoginScreen';
 import { TickerBanner } from './components/TickerBanner';
-import { HoldrMark, Lock, RefreshCw, Clock } from './components/icons';
+import { HoldrLogotype, Lock, RefreshCw, Clock } from './components/icons';
 import { quoteBadge } from './components/quoteStatus';
 import { Tabs } from './components/Tabs';
 import { ModeSwitch } from './components/ModeSwitch';
@@ -221,8 +221,7 @@ function Dashboard() {
         <div className="header-row">
           <div className="header-brand">
             <div className="header-logo">
-              <HoldrMark size={26} className="brand-mark" />
-              <h1>Holdr</h1>
+              <h1><HoldrLogotype title="Holdr" className="brand-logotype" /></h1>
             </div>
             <ModeSwitch mode={mode} onChange={switchMode} />
           </div>
